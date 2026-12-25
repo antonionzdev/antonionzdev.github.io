@@ -11,17 +11,11 @@
 <style>
   :root{
     color-scheme:dark;
-    --bg:#0e1012;
-    --panel:#16191c;
-    --panel2:#1c2024;
+    --bg:#0e1012;--panel:#16191c;--panel2:#1c2024;
     --line:rgba(255,255,255,.09);
-    --ink:#f1f3ef;
-    --muted:#a2a7a1;
-    --soft:#6d726c;
-    --accent:#9fe8b8;      /* menta: solo para lo vivo/activo y enlaces */
-    --accent-ink:#0e1012;
-    --r:14px;
-    --w:780px;
+    --ink:#f1f3ef;--muted:#a2a7a1;--soft:#6d726c;
+    --accent:#9fe8b8;--accent-ink:#0e1012;
+    --r:14px;--w:780px;
     --sans:"IBM Plex Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
     --disp:"Space Grotesk",var(--sans);
     --mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
@@ -32,36 +26,25 @@
     --line:rgba(0,0,0,.1);--ink:#15181b;--muted:#565b56;--soft:#8b908a;
     --accent:#1f8f4e;--accent-ink:#ffffff;
   }
-
   *{box-sizing:border-box;margin:0;padding:0;min-width:0}
   html{scroll-behavior:smooth;scroll-padding-top:20px}
-  body{
-    background:var(--bg);color:var(--ink);
-    font-family:var(--sans);font-size:16px;line-height:1.55;
-    -webkit-font-smoothing:antialiased;overflow-x:clip;
-    padding:28px 16px 72px;
-  }
+  body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.55;
+    -webkit-font-smoothing:antialiased;overflow-x:clip;padding:28px 16px 72px}
   @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
   a{color:inherit;text-decoration:none}
   .col{max-width:var(--w);margin:0 auto;display:flex;flex-direction:column;gap:14px}
 
-  /* ---- barra superior: lugar + hora real ---- */
-  .topbar{
-    display:flex;justify-content:space-between;align-items:center;
-    font-family:var(--mono);font-size:13px;color:var(--muted);
-    padding:2px 6px;letter-spacing:.2px;
-  }
+  .topbar{display:flex;justify-content:space-between;align-items:center;font-family:var(--mono);
+    font-size:13px;color:var(--muted);padding:2px 6px;letter-spacing:.2px}
   .topbar span{display:inline-flex;align-items:center;gap:7px}
   .topbar svg{width:15px;height:15px}
 
-  /* ---- bloques de sección ---- */
   .block{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:26px}
   .head{font-family:var(--disp);font-weight:600;font-size:19px;letter-spacing:-.2px;
     padding-bottom:14px;margin-bottom:22px;border-bottom:1px solid var(--line);
     display:flex;align-items:baseline;justify-content:space-between;gap:12px}
   .head .note{font-family:var(--mono);font-size:12px;font-weight:400;color:var(--muted);letter-spacing:0}
 
-  /* ---- cabecera ---- */
   .hero{display:flex;gap:28px;align-items:center;padding:30px}
   .hero img{width:168px;height:168px;border-radius:12px;object-fit:cover;flex:none;display:block;filter:grayscale(1) contrast(1.03)}
   .status{display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-size:12.5px;color:var(--accent);margin-bottom:14px}
@@ -77,12 +60,10 @@
   .btn.ghost:hover{background:var(--panel2);filter:none}
   .btn svg{width:16px;height:16px}
 
-  /* ---- sobre mí ---- */
   .about p{color:var(--muted)}
   .about p+p{margin-top:14px}
   .about strong{color:var(--ink);font-weight:600}
 
-  /* ---- proyectos ---- */
   .grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
   .card{display:flex;flex-direction:column;gap:14px;background:var(--panel2);border:1px solid var(--line);
     border-radius:10px;padding:14px;text-align:left;font:inherit;color:inherit;cursor:pointer;width:100%;transition:border-color .15s,transform .15s}
@@ -94,7 +75,14 @@
   .badge{position:absolute;top:10px;left:10px;background:var(--accent);color:var(--accent-ink);
     border-radius:6px;padding:4px 9px;font-family:var(--mono);font-size:11.5px;font-weight:500}
 
-  /* ficha de ciberseguridad: terminal en vez de foto */
+  /* portada tipo esquema (sin foto) */
+  .sch{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;
+    padding:16px;text-align:center;font-family:var(--mono)}
+  .sch .chip{border:1px solid color-mix(in srgb,var(--accent) 50%,var(--line));color:var(--accent);
+    border-radius:7px;padding:7px 12px;font-size:13px}
+  .sch .io{color:var(--muted);font-size:11.5px;line-height:1.7;max-width:90%}
+
+  /* terminal de las fichas de ciber */
   .term{aspect-ratio:4/3;border-radius:7px;background:#0a0b0c;border:1px solid var(--line);
     font-family:var(--mono);font-size:13px;color:#cfd3cd;padding:14px;overflow:hidden;display:flex;flex-direction:column;gap:9px}
   .wide .term{aspect-ratio:16/9}
@@ -107,7 +95,6 @@
   .ptitle{font-family:var(--disp);font-size:19px;font-weight:600;letter-spacing:-.3px;line-height:1.2}
   .psub{font-family:var(--mono);font-size:12.5px;color:var(--muted);margin-top:5px}
 
-  /* ---- experiencia / formación ---- */
   .rows{display:flex;flex-direction:column}
   .entry{padding:18px 0;border-top:1px solid var(--line)}
   .entry:first-child{padding-top:0;border-top:0}
@@ -118,21 +105,18 @@
   .meta span{display:inline-flex;align-items:center;gap:6px}
   .meta svg{width:14px;height:14px}
 
-  /* ---- certificaciones ---- */
   .cert{padding:15px 0;border-top:1px solid var(--line);display:flex;align-items:baseline;justify-content:space-between;gap:14px}
   .cert:first-child{padding-top:0;border-top:0}
   .cert .n{font-family:var(--disp);font-size:16px;font-weight:500}
   .cert .s{font-family:var(--mono);font-size:12px;color:var(--muted);text-align:right;flex:none}
   .cert .live{color:var(--accent)}
 
-  /* ---- herramientas: agrupadas, no tarjetas iguales ---- */
   .tgroup{padding:16px 0;border-top:1px solid var(--line)}
   .tgroup:first-child{padding-top:0;border-top:0}
   .tgroup .lab{font-family:var(--mono);font-size:12px;color:var(--muted);margin-bottom:12px}
   .tags{display:flex;flex-wrap:wrap;gap:8px}
   .tags span{border:1px solid var(--line);border-radius:7px;padding:7px 11px;font-size:14px}
 
-  /* ---- contacto ---- */
   .contact a{display:flex;align-items:center;justify-content:space-between;gap:14px;
     padding:16px 0;border-top:1px solid var(--line);transition:color .15s}
   .contact a:first-of-type{border-top:0;padding-top:0}
@@ -144,9 +128,7 @@
   .contact a:hover .ext{color:var(--accent)}
   footer{text-align:center;font-family:var(--mono);font-size:12px;color:var(--soft);padding-top:8px}
 
-  /* ---- ventana de proyecto ---- */
-  .modal{position:fixed;inset:0;z-index:100;display:none;background:rgba(0,0,0,.74);
-    padding:28px 16px;overflow-y:auto}
+  .modal{position:fixed;inset:0;z-index:100;display:none;background:rgba(0,0,0,.74);padding:28px 16px;overflow-y:auto}
   .modal.open{display:block}
   .sheet{max-width:var(--w);margin:0 auto;background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:26px}
   .sheet-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}
@@ -160,15 +142,32 @@
   .gallery img,.gallery video{height:420px;object-fit:cover;background:#0a0b0c}
   .gallery video.landscape{height:auto;width:100%;aspect-ratio:16/9}
   .mterm{width:100%;font-family:var(--mono);font-size:13.5px;line-height:1.7;color:#cfd3cd;
-    background:#0a0b0c;border:1px solid var(--line);border-radius:9px;padding:18px}
+    background:#0a0b0c;border:1px solid var(--line);border-radius:9px;padding:18px;overflow-x:auto}
   .mterm .p{color:var(--accent)}
   .mterm .c{color:var(--muted)}
-  .ph{border:1px dashed var(--line);border-radius:9px;padding:16px;font-family:var(--mono);font-size:12.5px;color:var(--soft);margin-top:10px}
+  .ph{border:1px dashed var(--line);border-radius:9px;padding:16px;font-family:var(--mono);font-size:12.5px;color:var(--soft);margin-top:12px}
   .hint{font-family:var(--mono);font-size:12px;color:var(--soft);margin:9px 2px 0}
   .sheet h3{font-family:var(--disp);font-size:27px;font-weight:600;letter-spacing:-.5px;line-height:1.15;margin:22px 2px 5px}
   .sheet .sub{font-family:var(--mono);font-size:12.5px;color:var(--muted);margin:0 2px 18px}
   .sheet p{color:var(--muted);margin:0 2px}
   .sheet p+p{margin-top:13px}
+
+  /* diagrama "cómo funciona" */
+  .diag{margin:20px 2px 2px;border:1px solid var(--line);border-radius:10px;background:var(--panel2);padding:16px}
+  .diag .dh{font-family:var(--mono);font-size:11.5px;color:var(--muted);margin-bottom:12px}
+  .flow{display:flex;flex-wrap:wrap;align-items:stretch;gap:8px}
+  .node{flex:1 1 120px;background:#0a0b0c;border:1px solid var(--line);border-radius:8px;padding:10px 12px}
+  .node b{display:block;font-family:var(--disp);font-size:13px;font-weight:500;color:var(--ink);margin-bottom:3px}
+  .node .pin{font-family:var(--mono);font-size:11px;color:var(--accent)}
+  .node small{font-family:var(--mono);font-size:11px;color:var(--muted)}
+  .arr{align-self:center;color:var(--accent);font-family:var(--mono);font-size:15px;flex:none}
+  .hub{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:center}
+  .hub .side{display:flex;flex-direction:column;gap:7px}
+  .hub .core{background:#0a0b0c;border:1px solid color-mix(in srgb,var(--accent) 45%,var(--line));
+    border-radius:8px;padding:12px;text-align:center;font-family:var(--disp);font-size:13px;color:var(--accent)}
+  .pill{background:#0a0b0c;border:1px solid var(--line);border-radius:7px;padding:7px 9px;font-family:var(--mono);font-size:11.5px;color:var(--muted)}
+  .pill b{color:var(--ink);font-weight:500}
+
   .ptags{display:flex;flex-wrap:wrap;gap:8px;margin:20px 2px 0}
   .ptags span{border:1px solid var(--line);border-radius:7px;padding:6px 10px;font-family:var(--mono);font-size:12px}
   .sheet .btn{margin:22px 2px 2px}
@@ -186,6 +185,8 @@
     .cert{flex-direction:column;gap:4px}
     .cert .s{text-align:left}
     .contact a{flex-wrap:wrap;gap:4px}
+    .hub{grid-template-columns:1fr}
+    .arr{transform:rotate(90deg)}
   }
 </style>
 </head>
@@ -226,10 +227,10 @@
     <div class="head">Sobre mí</div>
     <p>Me gusta entender cómo funcionan las cosas por dentro: abrir un equipo, medir, encontrar el fallo y dejarlo funcionando. Esa curiosidad me llevó al <strong>hardware</strong>, que es donde me siento en mi terreno.</p>
     <p>Monto prototipos con Arduino y ESP32, reparo y pongo a punto móviles por mi cuenta, y en clase trabajo con soldador e instrumentación. Casi todo lo que aprendo acaba en un proyecto propio, que tienes aquí abajo.</p>
-    <p>Desde hace unos meses dedico cada vez más tiempo a la <strong>ciberseguridad</strong>: he montado un laboratorio propio, audito mi propia red, practico reconocimiento y OSINT, y documento cada prueba como lo haría en un informe. Me muevo mejor en la parte de red, terminal y acceso que en la de ataques web por código. Es mi objetivo para los próximos años.</p>
+    <p>Desde hace unos meses dedico cada vez más tiempo a la <strong>ciberseguridad</strong>: he montado un laboratorio propio, audito mi propia red, practico reconocimiento y acceso, y documento cada prueba como lo haría en un informe. Me muevo mejor en la parte de red, terminal y acceso que en la de ataques web por código. Es mi objetivo para los próximos años.</p>
   </section>
 
-  <!-- PROYECTOS DE ELECTRÓNICA -->
+  <!-- ELECTRÓNICA -->
   <section class="block">
     <div class="head">Electrónica <span class="note">// prototipos y montajes propios</span></div>
     <div class="grid">
@@ -242,7 +243,10 @@
         <div><div class="ptitle">Ecualizador de sonido</div><div class="psub">Arduino · audio · LCD1602</div></div>
       </button>
       <button class="card" data-open="agrocentinela">
-        <div class="shot"><img src="media/agrocentinela.jpg" alt="AgroCentinela" loading="lazy"></div>
+        <div class="shot sch">
+          <div class="chip">Arduino UNO R4 WiFi</div>
+          <div class="io">4 sensores (suelo · lluvia · ultrasonidos · DHT11)<br>→ servo de riego + panel web</div>
+        </div>
         <div><div class="ptitle">AgroCentinela</div><div class="psub">Riego automático · Expo Agritech</div></div>
       </button>
       <button class="card" data-open="corazon">
@@ -256,45 +260,37 @@
     </div>
   </section>
 
-  <!-- PROYECTOS DE CIBERSEGURIDAD -->
+  <!-- CIBERSEGURIDAD -->
   <section class="block">
     <div class="head">Ciberseguridad <span class="note">// laboratorio propio, con permiso</span></div>
     <div class="grid">
       <button class="card wide" data-open="redwifi">
         <div class="term">
           <div class="bar"><i></i><i></i><i></i></div>
-          <div class="line"><span class="p">$</span> sudo airodump-ng wlan0mon</div>
-          <div class="line"><span class="c"># handshake WPA2 capturado</span></div>
-          <div class="line"><span class="p">$</span> nmap -sV 192.168.1.0/24</div>
-          <div class="line"><span class="c"># + panel expuesto detectado con Shodan</span></div>
+          <div class="line"><span class="p">$</span> sudo airodump-ng -c 6 --bssid .. -w cap wlan1</div>
+          <div class="line"><span class="p">$</span> aireplay-ng --deauth 5 -c &lt;mi-movil&gt; wlan1</div>
+          <div class="line"><span class="c"># WPA2 4-way handshake capturado</span></div>
+          <div class="line"><span class="p">$</span> shodan → panel Proxmox expuesto a Internet</div>
         </div>
-        <div><div class="ptitle">Auditoría de red doméstica</div><div class="psub">Kali · aircrack-ng · nmap · Shodan</div></div>
-      </button>
-      <button class="card" data-open="osint">
-        <div class="term">
-          <div class="bar"><i></i><i></i><i></i></div>
-          <div class="line"><span class="p">$</span> maigret usuario</div>
-          <div class="line"><span class="p">$</span> theHarvester -d dominio</div>
-          <div class="line"><span class="p">$</span> exiftool foto.jpg</div>
-        </div>
-        <div><div class="ptitle">OSINT de mi huella digital</div><div class="psub">Sherlock · Maigret · SpiderFoot</div></div>
+        <div><div class="ptitle">Auditoría de red doméstica</div><div class="psub">Kali · aircrack-ng · WPS · nmap · Shodan</div></div>
       </button>
       <button class="card" data-open="legacy">
         <div class="term">
           <div class="bar"><i></i><i></i><i></i></div>
           <div class="line"><span class="p">$</span> legacy-ios-kit</div>
-          <div class="line"><span class="c"># iPhone 4 · modo DFU</span></div>
-          <div class="line"><span class="c"># pwnDFU → jailbreak</span></div>
+          <div class="line"><span class="c"># iPhone 4 (A1332) · modo DFU</span></div>
+          <div class="line"><span class="c"># pwnDFU → hacktivación → jailbreak</span></div>
         </div>
-        <div><div class="ptitle">Jailbreak de un iPhone 4</div><div class="psub">iOS 7.1.2 · hardware + seguridad</div></div>
+        <div><div class="ptitle">Jailbreak de un iPhone 4</div><div class="psub">iOS 7.1.2 · bootrom · hardware</div></div>
       </button>
-      <button class="card wide" data-open="lab">
+      <button class="card" data-open="lab">
         <div class="term">
           <div class="bar"><i></i><i></i><i></i></div>
           <div class="line"><span class="p">$</span> kali (WSL) + openvpn + docker</div>
-          <div class="line"><span class="c"># DVWA · Juice Shop · metodología de 5 fases</span></div>
+          <div class="line"><span class="c"># recon → enum → acceso → informe</span></div>
+          <div class="line"><span class="c"># playbook propio + write-ups</span></div>
         </div>
-        <div><div class="ptitle">Laboratorio y metodología propia</div><div class="psub">Entorno de pruebas · playbook repetible</div></div>
+        <div><div class="ptitle">Laboratorio y metodología</div><div class="psub">Entorno propio · playbook repetible</div></div>
       </button>
     </div>
   </section>
@@ -304,11 +300,11 @@
     <div class="head">Experiencia</div>
     <div class="rows">
       <div class="entry">
-        <div class="org">TDK Electronics</div>
-        <div class="ttl">Prácticas de mantenimiento electrónico</div>
-        <p>Prácticas formativas en un fabricante de componentes electrónicos.</p>
+        <div class="org">ATEL Sistems</div>
+        <div class="ttl">Prácticas en empresa · 1.º y 2.º curso</div>
+        <p>Prácticas del Grado Superior en una empresa de protección contra incendios (PCI) y telecomunicaciones en Málaga: instalación, mantenimiento y puesta en marcha de sistemas electrónicos.</p>
         <div class="meta">
-          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4m8-4v4"/></svg>Abril – Mayo 2026</span>
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4m8-4v4"/></svg>Enero – Junio 2027</span>
           <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Málaga</span>
         </div>
       </div>
@@ -406,6 +402,7 @@
     <h3 id="m-title"></h3>
     <div class="sub" id="m-sub"></div>
     <div id="m-text"></div>
+    <div id="m-diag"></div>
     <div class="ptags" id="m-tags"></div>
     <div id="m-link"></div>
   </div>
@@ -416,52 +413,68 @@
   function tick(){clock.textContent=new Date().toLocaleTimeString('es-ES',{timeZone:'Europe/Madrid',hour:'2-digit',minute:'2-digit',second:'2-digit'})}
   tick();setInterval(tick,1000);
 
+  const A='<span class="arr">→</span>';
   const PROY={
     gestos:{titulo:'Control de LEDs por gestos',sub:'Arduino UNO R4 WiFi · Python · MediaPipe',
       media:[{v:'gestos.mp4',poster:'gestos.jpg'},{i:'gestos-montaje.jpg'}],
-      texto:['La webcam detecta mi mano con MediaPipe y un script en Python cuenta los dedos levantados. Esa información llega al Arduino, que enciende un LED por cada dedo.','El montaje son cinco LEDs con sus resistencias limitadoras en protoboard, controlados desde las salidas digitales de la placa.'],
-      tags:['Arduino UNO R4 WiFi','Python','MediaPipe','Visión artificial'],repo:'https://github.com/antonionzdev/mano-leds-arduino'},
+      texto:['La webcam del portátil detecta mi mano con MediaPipe (visión artificial) y un script en Python cuenta los dedos que tengo levantados. Ese número viaja por USB al Arduino mediante comunicación serie, y la placa enciende un LED por cada dedo.','En la protoboard van cinco LEDs, cada uno con su resistencia limitadora para no pasarse de corriente, conectados a cinco salidas digitales de la placa. El reto estuvo en sincronizar bien el conteo de dedos de Python con lo que lee el Arduino para que no parpadeen de más.'],
+      diag:{h:'Cómo funciona',flow:'<div class="flow"><div class="node"><b>Webcam</b><small>portátil</small></div>'+A+'<div class="node"><b>Python + MediaPipe</b><small>cuenta los dedos</small></div>'+A+'<div class="node"><b>Arduino UNO R4</b><span class="pin">USB serie</span></div>'+A+'<div class="node"><b>5 LEDs + R</b><span class="pin">salidas digitales</span></div></div>'},
+      tags:['Arduino UNO R4 WiFi','Python','MediaPipe','Visión artificial','Comunicación serie'],repo:'https://github.com/antonionzdev/mano-leds-arduino'},
+
     ecualizador:{titulo:'Ecualizador de sonido',sub:'Arduino UNO R4 WiFi · sensor de sonido · LCD1602',
       media:[{v:'ecualizador.mp4',poster:'ecualizador.jpg',sonido:true},{i:'ecualizador-montaje.jpg'}],
-      texto:['Un módulo de micrófono capta el sonido del ambiente y el Arduino convierte su nivel en una barra que se mueve en tiempo real sobre una pantalla LCD1602.','Al principio lo planteé con una pantalla redonda GC9A01, pero la cambié por la LCD: esa pantalla trabaja a 3,3 V y los pines del UNO R4 dan 5 V, así que no quise arriesgarme a quemarla.'],
-      tags:['Arduino UNO R4 WiFi','Sensor de sonido','LCD1602','C++'],repo:'https://github.com/antonionzdev/ecualizador-sonido-arduino'},
+      texto:['Un módulo de micrófono capta el nivel de sonido del ambiente por su salida analógica. El Arduino lee ese valor y lo convierte en una barra tipo ecualizador que se mueve en tiempo real sobre una pantalla LCD1602, conectada por el bus I2C (solo dos cables de datos, SDA y SCL).','Al principio lo planteé con una pantalla redonda GC9A01, pero la cambié por la LCD a propósito: la GC9A01 trabaja con lógica de 3,3 V y los pines del UNO R4 dan 5 V, así que no quise arriesgarme a quemar la pantalla del TFG. Es justo el tipo de decisión de diseño que importa en electrónica: elegir el componente que encaja con los niveles de tensión.'],
+      diag:{h:'Cómo funciona',flow:'<div class="flow"><div class="node"><b>Sensor de sonido</b><span class="pin">A0 · analógico</span></div>'+A+'<div class="node"><b>Arduino UNO R4</b><small>mapea nivel → barra</small></div>'+A+'<div class="node"><b>LCD1602</b><span class="pin">I2C · SDA/SCL</span></div></div>'},
+      tags:['Arduino UNO R4 WiFi','Sensor de sonido','LCD1602','I2C','C++'],repo:'https://github.com/antonionzdev/ecualizador-sonido-arduino'},
+
     agrocentinela:{titulo:'AgroCentinela',sub:'Expo Agritech Málaga · proyecto en equipo',
-      media:[{i:'agrocentinela-expo.jpg'},{i:'agrocentinela-montaje.jpg'}],
-      texto:['Central de riego preventiva que desarrollamos en equipo en la Expo Agritech de Málaga y presentamos en el escenario del Leadership Summit.','Un sensor de humedad del suelo abre un servo cuando la tierra está seca; si el sensor de lluvia detecta agua, cancela el riego y avisa. Además vigila el nivel del depósito con un HC-SR04 y mide temperatura y humedad del aire con un DHT11.','Todo se consulta desde un panel web que sirve la propia placa por su WiFi.'],
-      tags:['Arduino UNO R4 WiFi','HC-SR04','DHT11','Servo','Servidor web'],repo:null},
-    corazon:{titulo:'Corazón LED soldado desde cero',sub:'Soldadura THT · microcontrolador 8051',
-      media:[{v:'corazon.mp4',poster:'corazon.jpg'},{i:'corazon-pcb.jpg'}],
-      texto:['Kit que monté pieza a pieza partiendo de la PCB vacía: todos los LEDs, las resistencias, los condensadores, el cristal de 12 MHz y el zócalo del microcontrolador.','Un buen ejercicio de soldadura THT: decenas de puntos y cuidado con la polaridad de cada LED para que todos los efectos funcionen.'],
-      tags:['Soldadura THT','PCB','Microcontrolador 8051'],repo:null},
+      media:[],
+      texto:['Central de riego preventiva que desarrollamos en equipo en la Expo Agritech de Málaga y presentamos en el escenario del Leadership Summit.','La placa lee cuatro sensores a la vez: humedad del suelo, un sensor de lluvia, el ultrasonidos HC-SR04 para el nivel del depósito y un DHT11 para temperatura y humedad del aire. Con esa información decide: si el suelo está seco abre un servo que da riego, pero si el sensor de lluvia detecta agua cancela el riego y avisa; si el depósito baja de nivel, también avisa.','Todo se consulta desde un panel web que sirve la propia placa por su WiFi, sin necesidad de otro ordenador: te conectas a su red y ves el estado en vivo.'],
+      diag:{h:'Arquitectura del sistema',hub:true},
+      tags:['Arduino UNO R4 WiFi','HC-SR04','DHT11','Sensor de suelo','Servo','Servidor web'],repo:null},
+
+    corazon:{titulo:'Corazón LED soldado desde cero',sub:'Soldadura THT · microcontrolador de la familia 8051',
+      media:[{i:'corazon-pcb.jpg'},{v:'corazon.mp4',poster:'corazon.jpg'}],
+      texto:['Kit que monté pieza a pieza partiendo de la placa vacía: todos los LEDs, las resistencias, los condensadores, el cristal de 12 MHz y el zócalo del microcontrolador. El vídeo de dentro muestra los efectos de luz ya funcionando.','Un buen ejercicio de soldadura THT (componentes con patillas que atraviesan la placa): decenas de puntos de soldadura y mucho cuidado con la polaridad de cada LED y de los condensadores para que todos los efectos funcionen a la primera.'],
+      diag:{h:'Cómo funciona',flow:'<div class="flow"><div class="node"><b>MCU 8051</b><span class="pin">cristal 12 MHz</span></div>'+A+'<div class="node"><b>Patrón de efectos</b><small>programado en el chip</small></div>'+A+'<div class="node"><b>LEDs en corazón</b><span class="pin">+ resistencias</span></div></div>'},
+      tags:['Soldadura THT','PCB','Microcontrolador 8051','Cristal 12 MHz'],repo:null},
+
     tfg:{titulo:'Robot compañero de estudio',sub:'Proyecto de fin de grado · en desarrollo',dev:true,
       media:[{v:'tfg.mp4',poster:'tfg.jpg',ancho:true}],
-      texto:['Mi proyecto de fin de grado: un robot de escritorio que acompaña las sesiones de estudio con un temporizador pomodoro, se mueve con servos y usa una pantalla redonda como cara.','Primer avance: las expresiones de la cara, dibujadas por código en una pantalla GC9A01 controlada por un ESP32.'],
-      tags:['ESP32','GC9A01','Servomotores','Pomodoro'],repo:null},
+      texto:['Mi proyecto de fin de grado: un robot de escritorio ("Atom") que acompaña las sesiones de estudio. Tiene patas con servomotores para moverse o bailar en momentos concretos (por ejemplo al terminar un pomodoro) y una pantalla redonda como cara con ojos animados que cambian según su estado: curioso al arrancar, concentrado mientras estudias, contento en los descansos.','El cerebro es un ESP32 que dibuja los ojos por código en una pantalla GC9A01 (bus SPI) y controla cuatro servos. El cuerpo, las patas y la cabeza son piezas que diseño e imprimo en 3D en PLA. Ahora mismo tengo montado el cuerpo con los servos centrados y las expresiones de la cara funcionando; sigo con la cabeza y la integración final.'],
+      diag:{h:'Arquitectura',flow:'<div class="flow"><div class="node"><b>ESP32</b><small>cerebro + lógica pomodoro</small></div>'+A+'<div class="node"><b>Pantalla GC9A01</b><span class="pin">SPI · ojos animados</span></div></div><div class="flow" style="margin-top:8px"><div class="node"><b>ESP32</b><span class="pin">GPIO 13/14/26/27</span></div>'+A+'<div class="node"><b>4 servomotores</b><small>patas / movimiento</small></div></div>'},
+      tags:['ESP32','GC9A01','Servomotores','Impresión 3D','Pomodoro'],repo:null,
+      ph:'Pendiente: subir las fotos y el vídeo de los últimos avances (cuerpo impreso, ojos nuevos).'},
 
-    redwifi:{titulo:'Auditoría de red doméstica',sub:'Kali · aircrack-ng · nmap · Shodan',
-      term:['<span class="p">$</span> sudo airodump-ng wlan0mon','<span class="c"># handshake WPA2 capturado y verificado</span>','<span class="p">$</span> nmap -sV 192.168.1.0/24','<span class="c"># panel de administración expuesto a Internet (Shodan)</span>'],
-      texto:['Auditoría de seguridad de mi propia red y la de casa, siempre con permiso y avisando a quien la comparte. Capturé el handshake WPA2 (verificado con aircrack-ng), hice reconocimiento de la red con nmap e identifiqué los dispositivos conectados.','El hallazgo más importante: buscando mi IP pública en Shodan descubrí un panel de administración de un hipervisor expuesto a Internet. Lo reporté con un plan de corrección: sacarlo de Internet y dejarlo solo en la red local o tras una VPN.','También documenté los límites del hardware (la tarjeta WiFi interna no es fiable para inyección), que es parte del trabajo real: dejar claro hasta dónde llega la prueba.'],
-      tags:['WPA2','aircrack-ng','nmap','Shodan','Informe + defensa'],repo:'https://github.com/antonionzdev/auditoria-wifi-domestica',
-      ph:'Añade aquí tus capturas: la terminal con el handshake y el nmap (tapando IPs reales).'},
-    osint:{titulo:'OSINT sobre mi propia huella digital',sub:'Kali · Sherlock · Maigret · SpiderFoot · theHarvester',
-      term:['<span class="p">$</span> sherlock usuario','<span class="p">$</span> maigret usuario','<span class="p">$</span> theHarvester -d dominio','<span class="p">$</span> exiftool foto.jpg'],
-      texto:['Me usé a mí mismo como objetivo para aprender reconocimiento sin tocar a nadie. Enumeré mis cuentas repartidas por distintas plataformas, comprobé qué metadatos deja una foto con exiftool y mapeé la infraestructura de un dominio propio con SpiderFoot y theHarvester.','Es un ejercicio limpio y legal que enseña exactamente lo que un atacante puede averiguar de alguien solo con fuentes abiertas, y cómo reducir esa exposición.'],
-      tags:['OSINT','Sherlock','Maigret','SpiderFoot','exiftool'],repo:null,
-      ph:'Añade aquí una captura del panel de SpiderFoot o del resultado de Maigret.'},
+    redwifi:{titulo:'Auditoría de seguridad de red doméstica',sub:'Kali Linux · aircrack-ng · reaver · nmap · Shodan',
+      term:['<span class="p">$</span> sudo airodump-ng -c 6 --bssid .. -w cap wlan1','<span class="p">$</span> sudo aireplay-ng --deauth 5 -c &lt;mi-movil&gt; wlan1','<span class="c"># WPA2 4-way handshake capturado</span>','<span class="p">$</span> aircrack-ng -w rockyou.txt cap.cap','<span class="p">$</span> nmap -sV 192.168.1.0/24   ·   shodan: &lt;mi-IP&gt;'],
+      texto:['Auditoría de seguridad sobre mi propia red y la de mi familia, siempre con permiso explícito y avisando antes a quien la comparte. Puse la tarjeta WiFi en modo monitor, lancé un deauth dirigido a mi propio móvil para forzar la reconexión y capturé el handshake WPA2 de cuatro vías, verificado con aircrack-ng. El ataque de diccionario con rockyou no sacó la clave, que es la de fábrica (larga y aleatoria): justo la conclusión útil, una contraseña así aguanta.','Un aprendizaje de hardware real: con la tarjeta interna del portátil (chip MediaTek) la inyección fallaba y el deauth no tiraba; lo documenté como límite del equipo y me hice con una tarjeta externa (chip Realtek), con la que la captura ya funcionó a la primera. Saber hasta dónde llega tu hardware es parte del trabajo.','También probé WPS (reaver y bully, Pixie Dust) y lo dejé anotado cuando el router bloqueaba la negociación. Con nmap mapeé los dispositivos de la red e identifiqué hasta un Chromecast y un Google Home escondidos tras nombres engañosos.','El hallazgo más importante llegó por fuera: buscando mi IP pública en Shodan descubrí un panel de administración de un hipervisor Proxmox expuesto a Internet. Lo reporté con su plan de corrección: sacarlo de Internet y dejarlo solo en la red local o tras una VPN, detrás del firewall.'],
+      diag:{h:'Flujo del trabajo',flow:'<div class="flow"><div class="node"><b>Modo monitor</b><span class="pin">tarjeta externa</span></div>'+A+'<div class="node"><b>Deauth dirigido</b><small>fuerza reconexión</small></div>'+A+'<div class="node"><b>Handshake WPA2</b><span class="pin">aircrack-ng</span></div>'+A+'<div class="node"><b>Recon + Shodan</b><small>→ informe y defensa</small></div></div>'},
+      tags:['WPA2 handshake','aircrack-ng','reaver / WPS','nmap','Shodan','Informe + defensa'],repo:'https://github.com/antonionzdev/auditoria-wifi-domestica',
+      ph:'Si consigues capturas limpias (terminal con el handshake, el nmap) las añadimos aquí, tapando IPs reales.'},
+
     legacy:{titulo:'Hacktivación y jailbreak de un iPhone 4',sub:'iOS 7.1.2 · Legacy-iOS-Kit · modo DFU',
-      term:['<span class="p">$</span> legacy-ios-kit','<span class="c"># iPhone 4 (A1332) · modo DFU</span>','<span class="c"># pwnDFU → activación saltada → jailbreak</span>'],
-      texto:['Recuperé un iPhone 4 bloqueado: lo restauré, salté la activación por pwnDFU y después le hice el jailbreak con Legacy-iOS-Kit desde Kali.','Es el proyecto que mejor une mis dos mundos: hay que entender el modo DFU, el baseband y el arranque del dispositivo, que es electrónica pura, para poder trabajar la parte de seguridad.'],
-      tags:['iOS','DFU','Jailbreak','Hardware'],repo:null,
-      ph:'Añade aquí una foto del iPhone 4 ya arrancado o de la terminal del proceso.'},
-    lab:{titulo:'Laboratorio y metodología propia',sub:'Kali en WSL · OpenVPN · Docker · playbook',
-      term:['<span class="p">$</span> wsl -d kali-linux','<span class="p">$</span> docker run dvwa / juice-shop','<span class="c"># recon → enumeración → acceso → documentación</span>'],
-      texto:['Monté mi propio entorno de pruebas en vez de depender de nada externo: Kali sobre WSL, conexión por OpenVPN y webs vulnerables (DVWA, Juice Shop) en Docker para practicar en local.','Lo más útil para mi perfil no es cuántos retos resuelvo, sino la metodología: un playbook repetible de cinco fases (reconocimiento, enumeración, acceso y documentación) con un árbol de decisión por servicio, que crece con cada prueba. Así cada técnica nueva queda anotada para la siguiente.'],
-      tags:['Kali','WSL','Docker','OpenVPN','Metodología'],repo:null,
-      ph:'Añade aquí una captura de tu playbook o del laboratorio montado.'}
+      term:['<span class="p">$</span> ./Legacy-iOS-Kit','<span class="c"># iPhone 4 (iPhone3,1 · A1332) en modo DFU</span>','<span class="c"># pwnDFU: exploit de bootrom</span>','<span class="c"># Misc Utilities → bypass de activación → jailbreak</span>'],
+      texto:['Recuperé un iPhone 4 que no servía y lo convertí en laboratorio. Lo puse en modo DFU, usé Legacy-iOS-Kit con un exploit de pwnDFU (a nivel de bootrom, el arranque más bajo del dispositivo) para saltar la activación —hacktivación— y después activé el jailbreak desde las utilidades de la herramienta.','Es el proyecto que mejor une mis dos mundos: para llegar al modo DFU y entender por qué el jailbreak es posible hay que conocer el arranque del dispositivo, el bootrom y el baseband. Eso es electrónica y sistemas de bajo nivel, no solo software.','Dejé documentado el bloqueo real que me encontré: ese iOS 7.1.2 es tan antiguo que no conecta con redes WiFi modernas (WPA3/PMF), lo que impide terminar el asistente inicial. El siguiente paso que tengo anotado es bajar temporalmente el router a WPA2 o saltar el asistente por SSH ramdisk.'],
+      diag:{h:'Cadena del proceso',flow:'<div class="flow"><div class="node"><b>Modo DFU</b><small>arranque más bajo</small></div>'+A+'<div class="node"><b>pwnDFU</b><span class="pin">exploit de bootrom</span></div>'+A+'<div class="node"><b>Hacktivación</b><small>saltar activación</small></div>'+A+'<div class="node"><b>Jailbreak</b><span class="pin">acceso total</span></div></div>'},
+      tags:['Modo DFU','bootrom / pwnDFU','Hacktivación','Jailbreak','iOS legacy'],repo:null,
+      ph:'Pendiente: una foto del iPhone 4 ya arrancado para ilustrar la ficha.'},
+
+    lab:{titulo:'Laboratorio y metodología de pentesting',sub:'Kali en WSL · OpenVPN · Docker · playbook propio',
+      term:['<span class="p">$</span> wsl -d kali-linux','<span class="p">$</span> sudo openvpn htb.ovpn   ·   docker run juice-shop','<span class="c"># recon → enumeración → acceso → documentación</span>','<span class="c"># ejemplo: LFI → hash NTLMv2 → john → WinRM</span>'],
+      texto:['Monté mi propio entorno en vez de depender de nada externo: Kali sobre WSL con salida real a la red para escanear mi LAN, túnel OpenVPN para los retos de HackTheBox y webs vulnerables (DVWA, OWASP Juice Shop) en Docker para practicar en local. Por el camino resolví problemas de red de verdad, como el choque del puerto 445 entre WSL y Windows, que me obligó a entender bien la diferencia entre NAT y modo mirrored.','Lo más valioso para mi perfil no es cuántas máquinas resuelvo, sino la metodología: un playbook propio de cinco fases (reconocimiento, enumeración, acceso, post-explotación y documentación) con un árbol de decisión por servicio y puerto, que crece con cada prueba. Por ejemplo, una cadena completa de LFI → captura de hash NTLMv2 → crackeo con John → acceso por WinRM quedó anotada como técnica reutilizable.','Como parte de esto también hago OSINT sobre mi propia huella digital (Sherlock, Maigret, SpiderFoot) para ver qué expongo, y escribo write-ups de lo que resuelvo. Tienes uno de un fallo IDOR en Juice Shop en mi GitHub.'],
+      diag:{h:'Metodología de 5 fases',flow:'<div class="flow"><div class="node"><b>Reconocimiento</b><small>nmap, fuzzing</small></div>'+A+'<div class="node"><b>Enumeración</b><small>servicios, versiones</small></div>'+A+'<div class="node"><b>Acceso</b><small>explotación</small></div>'+A+'<div class="node"><b>Post + informe</b><small>evidencias, defensa</small></div></div>'},
+      tags:['Kali / WSL','Docker','OpenVPN','Playbook propio','OSINT','Write-ups'],repo:'https://github.com/antonionzdev/juiceshop-idor-writeup'}
   };
 
   const $=id=>document.getElementById(id), modal=$('modal');
   const gh='<svg viewBox="0 0 24 24" fill="currentColor" style="width:17px;height:17px"><path d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.2.5-2.3 1.2-3.1-.1-.4-.5-1.6.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.7 18.3 5 18.3 5c.7 1.6.2 2.8.1 3.2.8.8 1.2 1.9 1.2 3.1 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .3"/></svg>';
+  const HUB='<div class="hub"><div class="side">'
+    +'<div class="pill"><b>Humedad suelo</b> · A0</div><div class="pill"><b>Sensor lluvia</b> · A1</div>'
+    +'<div class="pill"><b>Ultrasonidos</b> HC-SR04 · D6/D7</div><div class="pill"><b>DHT11</b> temp/humedad · D4</div></div>'
+    +'<div class="core">Arduino<br>UNO R4 WiFi</div>'
+    +'<div class="side"><div class="pill"><b>Servo de riego</b></div><div class="pill"><b>Aviso de lluvia</b></div>'
+    +'<div class="pill"><b>Aviso de nivel</b></div><div class="pill"><b>Panel web</b> · WiFi propia</div></div></div>';
 
   function abrir(k){
     const p=PROY[k];if(!p)return;
@@ -471,14 +484,17 @@
     let g='';
     if(p.term){
       g='<div class="mterm">'+p.term.map(l=>'<div>'+l+'</div>').join('')+'</div>';
-    }else{
+    }else if(p.media&&p.media.length){
       g=p.media.map(m=>m.v
         ?'<video src="media/'+m.v+'" poster="media/'+m.poster+'" controls playsinline preload="metadata" '+(m.sonido?'':'muted')+' '+(m.ancho?'class="landscape"':'')+'></video>'
         :'<img src="media/'+m.i+'" alt="'+p.titulo+'">').join('');
     }
     $('m-gallery').innerHTML=g;
-    $('m-hint').textContent=(!p.term&&p.media.length>1)?'Desliza para ver más →':'';
+    $('m-hint').textContent=(!p.term&&p.media&&p.media.length>1)?'Desliza para ver más →':'';
     $('m-text').innerHTML=p.texto.map(t=>'<p>'+t+'</p>').join('')+(p.ph?'<div class="ph">'+p.ph+'</div>':'');
+    let d='';
+    if(p.diag){d='<div class="diag"><div class="dh">'+p.diag.h+'</div>'+(p.diag.hub?HUB:p.diag.flow)+'</div>'}
+    $('m-diag').innerHTML=d;
     $('m-tags').innerHTML=p.tags.map(t=>'<span>'+t+'</span>').join('');
     $('m-link').innerHTML=p.repo?'<a class="btn" href="'+p.repo+'" target="_blank" rel="noopener">'+gh+' Ver código en GitHub</a>':'';
     modal.classList.add('open');document.body.style.overflow='hidden';modal.scrollTop=0;
