@@ -275,12 +275,7 @@
         <div><div class="ptitle">Auditoría de red doméstica</div><div class="psub">Kali · aircrack-ng · WPS · nmap · Shodan</div></div>
       </button>
       <button class="card" data-open="legacy">
-        <div class="term">
-          <div class="bar"><i></i><i></i><i></i></div>
-          <div class="line"><span class="p">$</span> legacy-ios-kit</div>
-          <div class="line"><span class="c"># iPhone 4 (A1332) · modo DFU</span></div>
-          <div class="line"><span class="c"># pwnDFU → hacktivación → jailbreak</span></div>
-        </div>
+        <div class="shot"><img src="media/iphone4-dfu.jpg" alt="iPhone 4 en modo DFU con Legacy-iOS-Kit en Kali" loading="lazy"></div>
         <div><div class="ptitle">Jailbreak de un iPhone 4</div><div class="psub">iOS 7.1.2 · bootrom · hardware</div></div>
       </button>
       <button class="card" data-open="lab">
@@ -454,11 +449,10 @@
       ph:'Si consigues capturas limpias (terminal con el handshake, el nmap) las añadimos aquí, tapando IPs reales.'},
 
     legacy:{titulo:'Hacktivación y jailbreak de un iPhone 4',sub:'iOS 7.1.2 · Legacy-iOS-Kit · modo DFU',
-      term:['<span class="p">$</span> ./Legacy-iOS-Kit','<span class="c"># iPhone 4 (iPhone3,1 · A1332) en modo DFU</span>','<span class="c"># pwnDFU: exploit de bootrom</span>','<span class="c"># Misc Utilities → bypass de activación → jailbreak</span>'],
+      media:[{v:'iphone4.mp4',poster:'iphone4-dfu.jpg',ancho:true},{i:'iphone4-camara.jpg'}],
       texto:['Recuperé un iPhone 4 que no servía y lo convertí en laboratorio. Lo puse en modo DFU, usé Legacy-iOS-Kit con un exploit de pwnDFU (a nivel de bootrom, el arranque más bajo del dispositivo) para saltar la activación —hacktivación— y después activé el jailbreak desde las utilidades de la herramienta.','Es el proyecto que mejor une mis dos mundos: para llegar al modo DFU y entender por qué el jailbreak es posible hay que conocer el arranque del dispositivo, el bootrom y el baseband. Eso es electrónica y sistemas de bajo nivel, no solo software.','Dejé documentado el bloqueo real que me encontré: ese iOS 7.1.2 es tan antiguo que no conecta con redes WiFi modernas (WPA3/PMF), lo que impide terminar el asistente inicial. El siguiente paso que tengo anotado es bajar temporalmente el router a WPA2 o saltar el asistente por SSH ramdisk.'],
       diag:{h:'Cadena del proceso',flow:'<div class="flow"><div class="node"><b>Modo DFU</b><small>arranque más bajo</small></div>'+A+'<div class="node"><b>pwnDFU</b><span class="pin">exploit de bootrom</span></div>'+A+'<div class="node"><b>Hacktivación</b><small>saltar activación</small></div>'+A+'<div class="node"><b>Jailbreak</b><span class="pin">acceso total</span></div></div>'},
-      tags:['Modo DFU','bootrom / pwnDFU','Hacktivación','Jailbreak','iOS legacy'],repo:null,
-      ph:'Pendiente: una foto del iPhone 4 ya arrancado para ilustrar la ficha.'},
+      tags:['Modo DFU','bootrom / pwnDFU','Hacktivación','Jailbreak','iOS legacy'],repo:null},
 
     lab:{titulo:'Laboratorio y metodología de pentesting',sub:'Kali en WSL · OpenVPN · Docker · playbook propio',
       term:['<span class="p">$</span> wsl -d kali-linux','<span class="p">$</span> sudo openvpn htb.ovpn   ·   docker run juice-shop','<span class="c"># recon → enumeración → acceso → documentación</span>','<span class="c"># ejemplo: LFI → hash NTLMv2 → john → WinRM</span>'],
@@ -482,12 +476,12 @@
     $('m-sub').textContent=p.sub;
     $('m-chip').textContent=p.dev?'En desarrollo':(p.term?'Ciberseguridad':'Proyecto');
     let g='';
-    if(p.term){
-      g='<div class="mterm">'+p.term.map(l=>'<div>'+l+'</div>').join('')+'</div>';
-    }else if(p.media&&p.media.length){
+    if(p.media&&p.media.length){
       g=p.media.map(m=>m.v
         ?'<video src="media/'+m.v+'" poster="media/'+m.poster+'" controls playsinline preload="metadata" '+(m.sonido?'':'muted')+' '+(m.ancho?'class="landscape"':'')+'></video>'
         :'<img src="media/'+m.i+'" alt="'+p.titulo+'">').join('');
+    }else if(p.term){
+      g='<div class="mterm">'+p.term.map(l=>'<div>'+l+'</div>').join('')+'</div>';
     }
     $('m-gallery').innerHTML=g;
     $('m-hint').textContent=(!p.term&&p.media&&p.media.length>1)?'Desliza para ver más →':'';
