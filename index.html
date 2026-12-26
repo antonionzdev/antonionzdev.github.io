@@ -228,13 +228,17 @@
     <div class="head">Sobre mí</div>
     <p>Me gusta entender cómo funcionan las cosas por dentro: abrir un equipo, medir, encontrar el fallo y dejarlo funcionando. Esa curiosidad me llevó al <strong>hardware</strong>, que es donde me siento en mi terreno.</p>
     <p>Monto prototipos con Arduino y ESP32, reparo y pongo a punto móviles por mi cuenta, y en clase trabajo con soldador e instrumentación. Casi todo lo que aprendo acaba en un proyecto propio, que tienes aquí abajo.</p>
-    <p>Desde hace unos meses dedico cada vez más tiempo a la <strong>ciberseguridad</strong>: he montado un laboratorio propio, audito mi propia red, practico reconocimiento y acceso, y documento cada prueba como lo haría en un informe. Me muevo mejor en la parte de red, terminal y acceso que en la de ataques web por código. Es mi objetivo para los próximos años.</p>
+    <p>Llevo varios meses trabajando la <strong>ciberseguridad</strong> de forma autodidacta: he montado un laboratorio propio, audito mi propia red, practico reconocimiento y acceso, y documento cada prueba como lo haría en un informe. Me muevo mejor en la parte de red, terminal y acceso que en la de ataques web por código. Ahora preparo las certificaciones SC-900 de Microsoft y AWS Certified Cloud Practitioner.</p>
   </section>
 
   <!-- ELECTRÓNICA -->
   <section class="block">
     <div class="head">Electrónica <span class="note">// prototipos y montajes propios</span></div>
     <div class="grid">
+      <button class="card wide" data-open="multisim">
+        <div class="shot"><img src="media/multisim.jpg" alt="Claude midiendo un filtro en Multisim" loading="lazy"></div>
+        <div><div class="ptitle">Multisim MCP</div><div class="psub">IA que abre y simula circuitos · Python · SPICE</div></div>
+      </button>
       <button class="card" data-open="gestos">
         <div class="shot"><img src="media/gestos.jpg" alt="Control por gestos" loading="lazy"></div>
         <div><div class="ptitle">Control por gestos</div><div class="psub">Arduino · Python · visión artificial</div></div>
@@ -345,6 +349,7 @@
     <div class="head">Certificaciones</div>
     <div class="rows">
       <div class="cert"><span class="n">Microsoft SC-900</span><span class="s live">En preparación · SC-200 después</span></div>
+      <div class="cert"><span class="n">AWS Certified Cloud Practitioner</span><span class="s live">En preparación</span></div>
       <div class="cert"><span class="n">Técnico en Telefonía</span><span class="s">Manzana Rota · 20 h</span></div>
       <div class="cert"><span class="n">Claude 101</span><span class="s">Anthropic Academy</span></div>
     </div>
@@ -411,6 +416,12 @@
 
   const A='<span class="arr">→</span>';
   const PROY={
+    multisim:{titulo:'Multisim MCP',sub:'Python · MCP · SPICE · NI Multisim 14',
+      media:[{v:'multisim.mp4',poster:'multisim.jpg'},{i:'multisim-multiplicador.jpg'}],
+      texto:['Un servidor MCP que permite a una IA abrir un circuito de Multisim, leer sus conexiones, cambiar valores y lanzar simulaciones. En el vídeo mide la frecuencia de corte de un filtro RC: 15,88 kHz, frente a los 15,92 kHz teóricos.','La API de Multisim es de 32 bits y mi Python de 64, así que el servidor lanza un PowerShell de 32 bits que hace de intermediario. El proyecto incluye un generador experimental que crea esquemas desde código, como el multiplicador de 4×4 bits. Desarrollado con ayuda de Claude Code.'],
+      diag:{h:'Cómo funciona',flow:'<div class="flow"><div class="node"><b>Claude</b><small>cliente MCP</small></div>'+A+'<div class="node"><b>Python</b><small>servidor · 64 bits</small></div>'+A+'<div class="node"><b>PowerShell</b><small>32 bits</small></div>'+A+'<div class="node"><b>Multisim</b><span class="pin">COM</span></div></div>'},
+      tags:['Python','MCP','SPICE','Multisim','PowerShell'],repo:'https://github.com/antonionzdev/multisim-mcp'},
+
     gestos:{titulo:'Control de LEDs por gestos',sub:'Arduino UNO R4 WiFi · Python · MediaPipe',
       media:[{v:'gestos.mp4',poster:'gestos.jpg'},{i:'gestos-montaje.jpg'}],
       texto:['La webcam del portátil detecta mi mano con MediaPipe (visión artificial) y un script en Python cuenta los dedos que tengo levantados. Ese número viaja por USB al Arduino mediante comunicación serie, y la placa enciende un LED por cada dedo.','En la protoboard van cinco LEDs, cada uno con su resistencia limitadora para no pasarse de corriente, conectados a cinco salidas digitales de la placa. El reto estuvo en sincronizar bien el conteo de dedos de Python con lo que lee el Arduino para que no parpadeen de más.'],
